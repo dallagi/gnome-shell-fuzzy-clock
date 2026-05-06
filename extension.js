@@ -1,33 +1,38 @@
-/* eslint-disable no-undef */
-const Lang = imports.lang
-const Main = imports.ui.main
-const ExtensionUtils = imports.misc.extensionUtils
-const Gettext = imports.gettext
-/* eslint-enable no-undef */
+import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js'
+import * as Main from 'resource:///org/gnome/shell/ui/main.js'
 
-const myUuid = 'Fuzzy_Clock@dallagi'
-const Me = ExtensionUtils.getCurrentExtension()
+import { FuzzyTime } from './lib/fuzzyTime.js'
 
-Gettext.textdomain(myUuid)
-const _ = Gettext.gettext
+export default class FuzzyClockExtension extends Extension {
+  constructor (metadata) {
+    super(metadata)
 
-const FuzzyTime = Me.imports.lib.fuzzyTime.FuzzyTime
-
-class FuzzyClock {
-  constructor () {
-    this.clockLabel = this._clockLabel()
+    this.clockLabel = null
+    this.originalText = null
+    this.signalId = null
   }
 
   enable () {
-    global.log('Enabling fuzzy clock.')
-    this.signalID = this.clockLabel.connect('notify::text', Lang.bind(this, this.setText))
+    console.log(`Enabling ${this.metadata.uuid}.`)
+    this.clockLabel = this._clockLabel()
+    this.signalId = this.clockLabel.connect('notify::text', () => this.setText())
     this.setText()
   }
 
   disable () {
-    global.log('Disabling fuzzy clock.')
-    this.clockLabel.disconnect(this.signalID)
-    this.clockLabel.set_text(this.originalText)
+    console.log(`Disabling ${this.metadata.uuid}.`)
+
+    if (this.signalId !== null) {
+      this.clockLabel.disconnect(this.signalId)
+      this.signalId = null
+    }
+
+    if (this.originalText !== null) {
+      this.clockLabel.set_text(this.originalText)
+      this.originalText = null
+    }
+
+    this.clockLabel = null
   }
 
   setText () {
@@ -37,7 +42,7 @@ class FuzzyClock {
       return
     }
 
-    global.log('Updating fuzzy time.')
+    console.log('Updating fuzzy time.')
     this.originalText = currentText
     this.clockLabel.set_text(fuzzyTime)
   }
@@ -46,12 +51,4 @@ class FuzzyClock {
     const statusArea = Main.panel.statusArea
     return statusArea.dateMenu.label_actor
   }
-}
-
-function init (meta) { // eslint-disable-line no-unused-vars
-  const localeDir = meta.dir.get_child('locale')
-  global.log(myUuid + ' localeDir: ' + localeDir.get_path())
-  Gettext.bindtextdomain(myUuid, localeDir.get_path())
-
-  return new FuzzyClock()
 }
