@@ -1,5 +1,8 @@
-const assert = require('assert')
-const { FuzzyTime } = require('../lib/fuzzyTime')
+/* global afterEach, beforeEach, describe, it */
+
+import assert from 'node:assert'
+
+import { FuzzyTime } from '../lib/fuzzyTime.js'
 
 describe('FuzzyTime', () => {
   const RealDate = Date

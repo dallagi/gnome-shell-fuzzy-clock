@@ -1,15 +1,20 @@
 {
+    "type": "module",
     "scripts": {
-        "install": "scripts/install.sh",
-        "lint": "standard",
-        "lint:fix": "standard --fix",
+        "install-extension": "scripts/install.sh",
+        "lint": "mkdir -p .cache/standard && XDG_CACHE_HOME=.cache standard",
+        "lint:fix": "mkdir -p .cache/standard && XDG_CACHE_HOME=.cache standard --fix",
         "logs": "journalctl /usr/bin/gnome-shell -f -o cat",
         "build": "scripts/build.sh",
         "test": "mocha"
     },
     "devDependencies": {
-        "mocha": "^10.2.0",
-        "standard": "^14.3.1"
+        "mocha": "^11.7.5",
+        "standard": "^17.1.2"
+    },
+    "overrides": {
+        "diff": "^8.0.4",
+        "serialize-javascript": "^7.0.5"
     },
     "standard": {
         "env": {

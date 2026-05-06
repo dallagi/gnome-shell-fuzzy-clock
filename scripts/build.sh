@@ -12,6 +12,8 @@ fi
 # Get the location of this script.
 FUZZYCLOCK="$( cd "$( dirname "$0" )" && pwd )"
 
+rm -rf "$FUZZYCLOCK"/../locale
+
 # Iterate over .po files in the 'po' directory
 for FILE in "$FUZZYCLOCK"/../po/*.po
 do
@@ -24,7 +26,7 @@ do
   # Compile the corresponding *.mo file.
   echo "Creating localization for '$LANGUAGE'..."
   mkdir -p "$FUZZYCLOCK"/../locale/"$LANGUAGE"/LC_MESSAGES
-  msgfmt "$FILE" -o "$FUZZYCLOCK"/../locale/"$LANGUAGE"/LC_MESSAGES/fuzzyclock.mo
+  msgfmt "$FILE" -o "$FUZZYCLOCK"/../locale/"$LANGUAGE"/LC_MESSAGES/Fuzzy_Clock@dallagi.mo
 done
 
 gnome-extensions pack . --extra-source lib --force

@@ -6,3 +6,4 @@
 /locale
 
 node_modules
+.cache
